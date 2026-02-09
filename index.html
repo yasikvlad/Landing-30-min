@@ -5,307 +5,356 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Лендинг за $50 и 50 минут — Vlad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#030303;
-  --card:#0a0a0e;
-  --border:rgba(255,255,255,.07);
-  --purple:#a855f7;
-  --pg:rgba(168,85,247,.12);
-  --text:#f5f5f5;
-  --dim:rgba(255,255,255,.5);
-  --dim2:rgba(255,255,255,.25);
+  --bg:#08080c;
+  --surface:#111118;
+  --border:rgba(255,255,255,.06);
+  --accent:#c084fc;
+  --accent2:#818cf8;
+  --text:#eee;
+  --muted:rgba(255,255,255,.45);
+  --muted2:rgba(255,255,255,.2);
 }
 html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 
-/* ═══ HERO ═══ */
+/* -- NAV -- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 2.5rem;
+  background:rgba(8,8,12,.7);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{font-weight:700;font-size:1rem;letter-spacing:-.5px}
+.logo span{color:var(--accent)}
+nav a.nav-cta{
+  padding:.45rem 1.1rem;background:var(--accent);color:#111;
+  border-radius:8px;font-size:.8rem;font-weight:600;text-decoration:none;
+  transition:all .2s;
+}
+nav a.nav-cta:hover{opacity:.85;transform:translateY(-1px)}
+
+/* -- HERO -- */
 .hero{
-  position:relative;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  overflow:hidden;
+  position:relative;min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  gap:3rem;padding:7rem 4rem 4rem;max-width:1200px;margin:0 auto;
 }
-.hero-bg{
-  position:absolute;inset:0;z-index:0;
-}
-.hero-bg video{
-  position:absolute;
-  inset:0;
-  width:100%;height:100%;
-  object-fit:cover;
-  opacity:.7;
-}
-.hero-grad{
-  position:absolute;inset:0;z-index:1;
-  background:
-    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 30%, var(--bg) 75%),
-    linear-gradient(to bottom, transparent 0%, transparent 50%, rgba(3,3,3,.4) 75%, var(--bg) 100%),
-    linear-gradient(to top, transparent 60%, rgba(3,3,3,.35) 100%);
-}
-.hero-content{position:relative;z-index:2;max-width:640px;padding:2rem}
+.hero-left{position:relative;z-index:2}
+.hero-right{position:relative;z-index:1}
 
-.pill{
+.badge{
   display:inline-flex;align-items:center;gap:.5rem;
-  padding:.4rem 1.2rem;
-  background:var(--pg);border:1px solid rgba(168,85,247,.2);
-  border-radius:100px;font-size:.78rem;color:var(--purple);
-  margin-bottom:2.5rem;font-weight:500;
+  padding:.5rem 1rem;margin-bottom:2rem;
+  background:rgba(192,132,252,.15);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(192,132,252,.35);
+  border-radius:8px;font-size:.75rem;color:#fff;font-weight:500;
 }
-.pill i{width:6px;height:6px;background:var(--purple);border-radius:50%;display:block;animation:blink 2s infinite}
-
+.badge::before{
+  content:'';width:7px;height:7px;background:var(--accent);
+  border-radius:50%;animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
 .hero h1{
-  font-size:clamp(2.6rem,6.5vw,4.2rem);
-  font-weight:900;line-height:1.05;
-  margin-bottom:1.3rem;letter-spacing:-2px;
+  font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700;
+  line-height:1.1;letter-spacing:-1.5px;margin-bottom:1.2rem;
 }
-.hero h1 em{font-style:normal;color:var(--purple)}
+.hero h1 .hl{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-desc{color:var(--muted);font-size:1.05rem;line-height:1.7;margin-bottom:2rem;max-width:420px}
 
-.hero-p{font-size:1.05rem;color:var(--dim);max-width:400px;margin:0 auto 2.2rem;line-height:1.6}
+.hero-actions{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.75rem 1.5rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#111;border-radius:10px;font-size:.9rem;font-weight:600;
+  text-decoration:none;transition:all .2s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(192,132,252,.25)}
+.btn-ghost{
+  padding:.75rem 1.5rem;border:1px solid var(--border);
+  border-radius:10px;font-size:.9rem;color:var(--muted);
+  text-decoration:none;transition:all .2s;
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--text)}
 
-.btn{
-  display:inline-flex;align-items:center;gap:.6rem;
-  padding:.8rem 1.7rem;background:#fff;color:#111;
-  border-radius:100px;font-size:.92rem;font-weight:600;
-  text-decoration:none;transition:all .25s;
-  box-shadow:0 0 50px rgba(168,85,247,.12);
+.hero-video-wrap{
+  position:relative;border-radius:20px;overflow:hidden;
+  aspect-ratio:1/1;border:1px solid var(--border);
 }
-.btn:hover{transform:scale(1.03);box-shadow:0 0 70px rgba(168,85,247,.2)}
-.btn span{
-  display:flex;align-items:center;justify-content:center;
-  width:26px;height:26px;background:var(--purple);
-  border-radius:50%;color:#fff;font-size:.8rem;
+.hero-video-wrap video{
+  width:100%;height:100%;object-fit:cover;
 }
-
-.hero-sm{margin-top:.8rem;font-size:.72rem;color:var(--dim2)}
-
-/* ═══ MARQUEE ═══ */
-.marquee{
-  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-  padding:.9rem 0;overflow:hidden;white-space:nowrap;
-}
-.marquee-inner{display:flex;align-items:center}
-.marquee-tag{
-  flex-shrink:0;padding:0 1.8rem;font-size:.65rem;
-  text-transform:uppercase;letter-spacing:2px;color:var(--dim);
-  display:flex;align-items:center;gap:.5rem;
-  border-right:1px solid var(--border);
-}
-.marquee-tag::before{content:'';width:5px;height:5px;background:var(--purple);border-radius:50%}
-.marquee-roll{display:flex;animation:roll 35s linear infinite}
-.marquee-roll b{padding:0 1.8rem;font-size:.8rem;color:var(--dim2);flex-shrink:0;font-weight:400}
-@keyframes roll{to{transform:translateX(-50%)}}
-/* ═══ SHARED ═══ */
-.sec{padding:5.5rem 2rem;max-width:960px;margin:0 auto}
-.lbl{font-size:.65rem;text-transform:uppercase;letter-spacing:5px;color:var(--purple);text-align:center;margin-bottom:.5rem;font-weight:600}
-.hdg{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;text-align:center;margin-bottom:3rem;letter-spacing:-1.5px}
-
-/* ═══ PROCESS ═══ */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:14px;padding:1.6rem;transition:border-color .3s;
-}
-.card:hover{border-color:rgba(168,85,247,.18)}
-.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
-.num{
-  display:flex;align-items:center;justify-content:center;
-  width:30px;height:30px;
-  background:var(--pg);border:1px solid rgba(168,85,247,.18);
-  border-radius:8px;font-size:.75rem;font-weight:700;color:var(--purple);
-}
-.card-icon{color:var(--dim2);font-size:1rem}
-.card h3{font-size:.95rem;font-weight:700;margin-bottom:.35rem;letter-spacing:-.2px}
-.card p{color:var(--dim);font-size:.82rem;line-height:1.65}
-
-.progress{display:flex;align-items:center;gap:.15rem;justify-content:center;margin-top:2rem}
-.progress i{width:5px;height:5px;border-radius:50%;background:var(--purple);display:block}
-.progress hr{border:none;width:90px;height:1px;background:rgba(168,85,247,.5);margin:0}
-
-/* ═══ PORTFOLIO ═══ */
-.port-bg{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5.5rem 2rem}
-.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:960px;margin:0 auto}
-.proj{background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .25s}
-.proj:hover{border-color:rgba(168,85,247,.18);transform:translateY(-2px)}
-.proj-img{
-  height:160px;
-  background:linear-gradient(145deg,#08001a 0%,#0c0c16 50%,#060610 100%);
-  display:flex;align-items:flex-end;padding:1rem;
-  position:relative;overflow:hidden;
-}
-.proj-img::after{
+.hero-video-wrap::after{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(168,85,247,.05),transparent 60%);
+  background:linear-gradient(to right,var(--bg) 0%,transparent 30%);
+  pointer-events:none;
 }
-.proj-num{font-size:.6rem;letter-spacing:3px;color:var(--dim2);text-transform:uppercase;position:relative;z-index:1}
-.proj-body{padding:1.2rem}
-.proj-body h3{font-size:.92rem;font-weight:700;margin-bottom:.35rem;letter-spacing:-.2px}
-.proj-body p{color:var(--dim);font-size:.78rem;margin-bottom:.7rem;line-height:1.6}
-.tags{display:flex;flex-wrap:wrap;gap:.35rem}
-.tags span{padding:.15rem .6rem;border:1px solid var(--border);border-radius:100px;font-size:.65rem;color:var(--dim2)}
 
-/* ═══ TERMINAL ═══ */
-.tw{max-width:600px;margin:0 auto}
-.trm{background:#06060a;border:1px solid var(--border);border-radius:14px;overflow:hidden}
-.trm-bar{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;border-bottom:1px solid var(--border)}
-.dots{display:flex;gap:.3rem}
-.dots i{width:9px;height:9px;border-radius:50%;display:block}
-.dots i:nth-child(1){background:#ff5f57}
-.dots i:nth-child(2){background:#febc2e}
-.dots i:nth-child(3){background:#28c840}
-.trm-t{font-size:.6rem;text-transform:uppercase;letter-spacing:2px;color:var(--dim2)}
-.trm-live{width:6px;height:6px;background:var(--purple);border-radius:50%;animation:blink 2s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-.trm-body{padding:1.2rem;font-family:'SF Mono','Fira Code',monospace;font-size:.78rem;line-height:2.2}
-.trm-body div{opacity:0;animation:tIn .35s forwards}
-@keyframes tIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.tc{color:#4ade80}.ta{color:#60a5fa}.tv{color:var(--purple)}.ts{color:var(--purple)}
-.cur{display:inline-block;width:6px;height:13px;background:var(--purple);animation:blink 1s infinite;vertical-align:middle}
-
-/* ═══ STATS ═══ */
-.stats{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
-.st{text-align:center;padding:1.2rem 2rem;border:1px solid var(--border);border-radius:12px;min-width:140px}
-.st small{font-size:.55rem;text-transform:uppercase;letter-spacing:3px;color:var(--dim2);display:block;margin-bottom:.3rem}
-.st small.hl{color:var(--purple)}
-.st strong{font-size:1.8rem;font-weight:800;letter-spacing:-1px}
-
-/* ═══ CTA ═══ */
-.cta-w{padding:1.5rem 2rem 4.5rem}
-.cta{
-  max-width:600px;margin:0 auto;text-align:center;
-  padding:3rem 2rem;border:1px solid var(--border);
-  border-radius:18px;background:var(--card);
+.hero-glow{
+  position:absolute;width:500px;height:500px;
+  top:50%;right:-10%;transform:translateY(-50%);
+  background:radial-gradient(circle,rgba(192,132,252,.12) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
 }
-.cta h2{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;margin-bottom:.7rem;letter-spacing:-1px}
-.cta h2 em{font-style:normal;color:var(--purple)}
-.cta p{color:var(--dim);margin-bottom:1.8rem;font-size:.9rem}
 
-/* ═══ FOOTER ═══ */
-footer{text-align:center;padding:1.5rem;font-size:.6rem;text-transform:uppercase;letter-spacing:3px;color:var(--dim2);border-top:1px solid var(--border)}
+/* -- TRUST BAR -- */
+.trust{
+  display:flex;justify-content:center;gap:3rem;
+  padding:2.5rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.trust-item{text-align:center}
+.trust-item strong{display:block;font-size:1.6rem;font-weight:700;letter-spacing:-1px}
+.trust-item small{font-size:.65rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted2)}
+.trust-item .acc{color:var(--accent)}
 
-/* ═══ ANIMATIONS ═══ */
-.fi{opacity:0;transform:translateY(20px);transition:all .65s cubic-bezier(.16,1,.3,1)}
+/* -- SECTION BASE -- */
+.sec{padding:6rem 2rem;max-width:1000px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:3.5rem}
+.sec-tag{
+  display:inline-block;padding:.3rem .8rem;
+  border:1px solid var(--border);border-radius:6px;
+  font-size:.6rem;text-transform:uppercase;letter-spacing:3px;
+  color:var(--muted);margin-bottom:.8rem;
+}
+.sec-title{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;letter-spacing:-1px}
+
+/* -- HOW IT WORKS (vertical timeline) -- */
+.timeline{position:relative;max-width:600px;margin:0 auto}
+.timeline::before{
+  content:'';position:absolute;left:20px;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,var(--accent),var(--border));
+}
+.tl-step{display:flex;gap:1.5rem;margin-bottom:2.5rem;position:relative}
+.tl-dot{
+  flex-shrink:0;width:40px;height:40px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;font-size:.75rem;font-weight:700;
+  color:var(--accent);position:relative;z-index:1;
+}
+.tl-step:hover .tl-dot{border-color:var(--accent);background:rgba(192,132,252,.08)}
+.tl-content h3{font-size:1rem;font-weight:600;margin-bottom:.3rem}
+.tl-content p{color:var(--muted);font-size:.88rem;line-height:1.65}
+
+/* -- PORTFOLIO (horizontal scroll) -- */
+.port-scroll{
+  display:flex;gap:1.2rem;overflow-x:auto;
+  padding:0 2rem 1rem;scroll-snap-type:x mandatory;
+  -ms-overflow-style:none;scrollbar-width:none;
+}
+.port-scroll::-webkit-scrollbar{display:none}
+.port-card{
+  flex-shrink:0;width:320px;scroll-snap-align:start;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;transition:all .25s;
+}
+.port-card:hover{border-color:rgba(192,132,252,.2);transform:translateY(-3px)}
+.port-thumb{
+  height:180px;position:relative;overflow:hidden;
+}
+.port-thumb img,.port-thumb .placeholder{
+  width:100%;height:100%;object-fit:cover;
+}
+.placeholder{
+  background:linear-gradient(135deg,#12101e 0%,#0e0e18 50%,#14101a 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.55rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted2);
+}
+.port-info{padding:1.2rem}
+.port-info h3{font-size:.95rem;font-weight:600;margin-bottom:.3rem}
+.port-info p{color:var(--muted);font-size:.78rem;line-height:1.6;margin-bottom:.6rem}
+.port-tags{display:flex;gap:.3rem;flex-wrap:wrap}
+.port-tags span{
+  padding:.2rem .55rem;font-size:.6rem;color:var(--muted2);
+  border:1px solid var(--border);border-radius:5px;
+}
+
+/* -- TERMINAL -- */
+.term-wrap{max-width:560px;margin:0 auto}
+.term{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.term-head{
+  display:flex;align-items:center;gap:.5rem;
+  padding:.55rem 1rem;border-bottom:1px solid var(--border);
+}
+.term-dots{display:flex;gap:5px}
+.term-dots i{width:8px;height:8px;border-radius:50%;display:block}
+.term-dots i:nth-child(1){background:#ff5f57}
+.term-dots i:nth-child(2){background:#febc2e}
+.term-dots i:nth-child(3){background:#28c840}
+.term-title{flex:1;text-align:center;font-size:.55rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted2)}
+.term-live{width:5px;height:5px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+.term-body{padding:1rem;font-family:'SF Mono','Fira Code',monospace;font-size:.75rem;line-height:2.1}
+.term-body div{opacity:0;animation:fadeUp .3s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.c-green{color:#4ade80}.c-blue{color:#60a5fa}.c-purple{color:var(--accent)}.c-indigo{color:var(--accent2)}
+.cursor-blink{display:inline-block;width:6px;height:12px;background:var(--accent);animation:blink 1s infinite;vertical-align:middle}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* -- CTA FINAL -- */
+.final-cta{
+  text-align:center;padding:5rem 2rem;
+  background:linear-gradient(to bottom,transparent,rgba(192,132,252,.03),transparent);
+}
+.final-cta h2{font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:700;letter-spacing:-1px;margin-bottom:.6rem}
+.final-cta h2 .hl{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.final-cta p{color:var(--muted);margin-bottom:2rem;font-size:.95rem}
+
+/* -- FOOTER -- */
+footer{
+  text-align:center;padding:2rem;font-size:.6rem;
+  letter-spacing:2px;color:var(--muted2);
+  border-top:1px solid var(--border);
+}
+
+/* -- ANIMATIONS -- */
+.fi{opacity:0;transform:translateY(25px);transition:all .7s cubic-bezier(.16,1,.3,1)}
 .fi.v{opacity:1;transform:translateY(0)}
 
-/* ═══ RESPONSIVE ═══ */
-@media(max-width:768px){
-  .grid3,.port-grid{grid-template-columns:1fr}
-  .sec{padding:4rem 1.5rem}
-  .stats{flex-direction:column;align-items:center}
-  .st{width:100%;max-width:260px}
-  .hero h1{letter-spacing:-1.5px}
+/* -- RESPONSIVE -- */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:6rem 2rem 3rem;text-align:center}
+  .hero-desc{margin-left:auto;margin-right:auto}
+  .hero-actions{justify-content:center}
+  .hero-video-wrap{max-width:400px;margin:0 auto;aspect-ratio:4/3}
+  .hero-video-wrap::after{background:none}
+  .hero-glow{display:none}
+  .trust{gap:1.5rem;flex-wrap:wrap}
+}
+@media(max-width:600px){
+  nav{padding:.8rem 1.2rem}
+  .hero{padding:5rem 1.2rem 2rem}
+  .hero h1{font-size:2rem}
+  .sec{padding:4rem 1.2rem}
+  .port-card{width:280px}
 }
 </style>
 </head>
 <body>
-<div class="hero">
-  <div class="hero-bg">
-    <video autoplay muted loop playsinline id="hv"></video>
+<nav>
+  <div class="logo">vlad<span>.</span>dev</div>
+  <a href="https://t.me/yasikvlad" class="nav-cta">Связаться</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="badge fi">Первые 3 клиента — $30 вместо $50</div>
+    <h1 class="fi">Делаю лендинг<br>за <span class="hl">$50</span> и <span class="hl">50 минут</span></h1>
+    <p class="hero-desc fi">Ты скидываешь идею — через 50 минут получаешь готовый сайт с дизайном, анимациями и адаптивом. Не понравится — верну деньги.</p>
+    <div class="hero-actions fi">
+      <a href="https://t.me/yasikvlad" class="btn-primary">Написать в Telegram &#8594;</a>
+      <a href="#how" class="btn-ghost">Как это работает</a>
+    </div>
   </div>
-  <div class="hero-grad"></div>
-  <div class="hero-content">
-    <div class="pill fi"><i></i> Первые 3 клиента — за $30 вместо $50</div>
-    <h1 class="fi">Лендинг за <em>$50</em><br>и <em>50 минут</em></h1>
-    <p class="hero-p fi">Уникальный дизайн, анимации и адаптив.<br>Не понравится — верну деньги.</p>
-    <a href="https://t.me/yasikvlad" class="btn fi">Написать в Telegram <span>&#8594;</span></a>
-    <div class="hero-sm fi">Напиши &laquo;хочу за $30&raquo; — и получишь скидку</div>
+  <div class="hero-right fi">
+    <div class="hero-video-wrap">
+      <video autoplay muted loop playsinline id="hv"></video>
+    </div>
+    <div class="hero-glow"></div>
   </div>
+</section>
+
+<div class="trust">
+  <div class="trust-item fi"><strong>$50</strong><small>Фикс. цена</small></div>
+  <div class="trust-item fi"><strong>50 мин</strong><small>Время</small></div>
+  <div class="trust-item fi"><strong class="acc">100%</strong><small>Гарантия</small></div>
+  <div class="trust-item fi"><strong>24/7</strong><small>На связи</small></div>
 </div>
 
-<div class="marquee">
-  <div class="marquee-inner">
-    <div class="marquee-tag">Мой стек</div>
-    <div class="marquee-roll">
-      <b>Vite</b><b>Figma</b><b>Vercel</b><b>Next.js</b><b>Framer Motion</b><b>React</b><b>Tailwind</b><b>TypeScript</b>
-      <b>Vite</b><b>Figma</b><b>Vercel</b><b>Next.js</b><b>Framer Motion</b><b>React</b><b>Tailwind</b><b>TypeScript</b>
-    </div>
+<section class="sec" id="how">
+  <div class="sec-head">
+    <div class="sec-tag fi">Процесс</div>
+    <h2 class="sec-title fi">Три шага — и сайт готов</h2>
   </div>
-</div>
-
-<div class="sec">
-  <div class="lbl fi">PROCESS</div>
-  <h2 class="hdg fi">Как это работает</h2>
-  <div class="grid3">
-    <div class="card fi">
-      <div class="card-top"><div class="num">01</div><div class="card-icon">&#9998;</div></div>
-      <h3>Пишешь мне</h3>
-      <p>Скидываешь идею в Telegram — обсуждаем, что хочешь получить. 5 минут.</p>
-    </div>
-    <div class="card fi">
-      <div class="card-top"><div class="num">02</div><div class="card-icon">&lt;/&gt;</div></div>
-      <h3>Я кодю</h3>
-      <p>Вайб-кодинг — дизайн и код одновременно. Видишь прогресс в реальном времени.</p>
-    </div>
-    <div class="card fi">
-      <div class="card-top"><div class="num">03</div><div class="card-icon">&#10003;</div></div>
-      <h3>Готово</h3>
-      <p>Через 50 минут получаешь готовый лендинг. Не понравился — верну деньги.</p>
-    </div>
-  </div>
-  <div class="progress fi"><i></i><hr><i></i><hr><i></i></div>
-</div>
-<div class="port-bg">
-  <div class="lbl fi">PORTFOLIO</div>
-  <h2 class="hdg fi">Примеры работ</h2>
-  <div class="port-grid">
-    <div class="proj fi">
-      <div class="proj-img"><div class="proj-num">Project 01</div></div>
-      <div class="proj-body">
-        <h3>Vibe Coding Course</h3>
-        <p>Лендинг курса по вайб-кодингу. Тёмная тема, неоновые акценты.</p>
-        <div class="tags"><span>React</span><span>Animations</span><span>Dark UI</span></div>
+  <div class="timeline">
+    <div class="tl-step fi">
+      <div class="tl-dot">01</div>
+      <div class="tl-content">
+        <h3>Пишешь мне</h3>
+        <p>Скидываешь идею в Telegram — обсуждаем, что хочешь получить. Занимает 5 минут.</p>
       </div>
     </div>
-    <div class="proj fi">
-      <div class="proj-img" style="background:linear-gradient(145deg,#04000f,#0a0a12,#060610)"><div class="proj-num">Project 02</div></div>
-      <div class="proj-body">
-        <h3>Cessna 172</h3>
-        <p>Премиальный лендинг для частной авиации. Минимализм, галерея.</p>
-        <div class="tags"><span>Next.js</span><span>Tailwind</span><span>Premium</span></div>
+    <div class="tl-step fi">
+      <div class="tl-dot">02</div>
+      <div class="tl-content">
+        <h3>Вайб-кодинг в реальном времени</h3>
+        <p>Делаю дизайн и код одновременно. Ты видишь прогресс и можешь подкидывать идеи на ходу.</p>
       </div>
     </div>
-    <div class="proj fi">
-      <div class="proj-img" style="background:linear-gradient(145deg,#080012,#06060e,#0a0018)"><div class="proj-num">Project 03</div></div>
-      <div class="proj-body">
-        <h3>Этот лендинг</h3>
-        <p>HLS видео, screen blend, терминал, минимализм.</p>
-        <div class="tags"><span>HTML/CSS</span><span>HLS.js</span><span>Vanilla JS</span></div>
+    <div class="tl-step fi">
+      <div class="tl-dot">03</div>
+      <div class="tl-content">
+        <h3>Получаешь готовый сайт</h3>
+        <p>Через 50 минут у тебя полностью рабочий лендинг. Не зашло — возвращаю деньги без вопросов.</p>
       </div>
     </div>
   </div>
-</div>
-
-<div class="sec">
-  <div class="lbl fi">AI-POWERED</div>
-  <h2 class="hdg fi">Как это выглядит</h2>
-  <div class="tw fi">
-    <div class="trm">
-      <div class="trm-bar"><div class="dots"><i></i><i></i><i></i></div><div class="trm-t">Terminal</div><div class="trm-live"></div></div>
-      <div class="trm-body" id="term"></div>
+</section>
+<section class="sec">
+  <div class="sec-head">
+    <div class="sec-tag fi">Портфолио</div>
+    <h2 class="sec-title fi">Примеры работ</h2>
+  </div>
+</section>
+<div class="port-scroll">
+  <div class="port-card fi">
+    <div class="port-thumb"><div class="placeholder">Project 01</div></div>
+    <div class="port-info">
+      <h3>Vibe Coding Course</h3>
+      <p>Лендинг курса по вайб-кодингу. Тёмная тема, неоновые акценты.</p>
+      <div class="port-tags"><span>React</span><span>Animations</span><span>Dark UI</span></div>
+    </div>
+  </div>
+  <div class="port-card fi">
+    <div class="port-thumb"><div class="placeholder">Project 02</div></div>
+    <div class="port-info">
+      <h3>Cessna 172</h3>
+      <p>Премиальный лендинг для частной авиации. Минимализм и галерея.</p>
+      <div class="port-tags"><span>Next.js</span><span>Tailwind</span><span>Premium</span></div>
+    </div>
+  </div>
+  <div class="port-card fi">
+    <div class="port-thumb"><div class="placeholder">Project 03</div></div>
+    <div class="port-info">
+      <h3>Этот лендинг</h3>
+      <p>HLS видео, кастомные анимации, терминал, чистый минимализм.</p>
+      <div class="port-tags"><span>HTML/CSS</span><span>HLS.js</span><span>Vanilla JS</span></div>
     </div>
   </div>
 </div>
 
-<div class="sec">
-  <div class="stats fi">
-    <div class="st"><small>ЦЕНА</small><strong>$50</strong></div>
-    <div class="st"><small>ВРЕМЯ</small><strong>50 min</strong></div>
-    <div class="st"><small class="hl">ГАРАНТИЯ</small><strong>100%</strong></div>
+<section class="sec">
+  <div class="sec-head">
+    <div class="sec-tag fi">Live Demo</div>
+    <h2 class="sec-title fi">Как выглядит процесс</h2>
   </div>
-</div>
+  <div class="term-wrap fi">
+    <div class="term">
+      <div class="term-head"><div class="term-dots"><i></i><i></i><i></i></div><div class="term-title">Terminal</div><div class="term-live"></div></div>
+      <div class="term-body" id="term"></div>
+    </div>
+  </div>
+</section>
 
-<div class="cta-w">
-  <div class="cta fi">
-    <h2>Готов <em>запустить</em>?</h2>
-    <p>Напиши — и через 50 минут у тебя будет лендинг.</p>
-    <a href="https://t.me/yasikvlad" class="btn">Написать в Telegram <span>&#8594;</span></a>
-  </div>
-</div>
+<section class="final-cta">
+  <h2 class="fi">Готов <span class="hl">запустить</span>?</h2>
+  <p class="fi">Напиши — и через 50 минут у тебя будет лендинг.</p>
+  <a href="https://t.me/yasikvlad" class="btn-primary fi">Написать в Telegram &#8594;</a>
+</section>
 
 <footer>&copy; 2025 VLAD &mdash; VIBE CODER</footer>
 
@@ -317,21 +366,20 @@ footer{text-align:center;padding:1.5rem;font-size:.6rem;text-transform:uppercase
   else{var t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/hls.js@latest';t.onload=function(){if(Hls.isSupported()){var h=new Hls();h.loadSource(s);h.attachMedia(v);h.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){})})}};document.head.appendChild(t)}
 })();
 
-new IntersectionObserver(function(e){e.forEach(function(x,i){if(x.isIntersecting){setTimeout(function(){x.target.classList.add('v')},i*50);this.unobserve(x.target)}}.bind(this))},{threshold:.12}).observe(document.body);
 document.querySelectorAll('.fi').forEach(function(el){
-  new IntersectionObserver(function(e){if(e[0].isIntersecting){e[0].target.classList.add('v');this.unobserve(e[0].target)}},{threshold:.12}).observe(el);
+  new IntersectionObserver(function(e){if(e[0].isIntersecting){e[0].target.classList.add('v');this.unobserve(e[0].target)}},{threshold:.1}).observe(el);
 });
 
 var L=[
-  {r:'tc',n:'CLIENT',t:'Хочу лендинг для стартапа'},
-  {r:'ta',n:'AI',t:'Анализирую нишу... Рекомендую: hero + social proof + CTA'},
-  {r:'tv',n:'VLAD',t:'Принял. Запускаю вайб-кодинг...'},
-  {r:'ts',n:'STATUS',t:'Дизайн... done'},
-  {r:'ts',n:'STATUS',t:'Код... done'},
-  {r:'ts',n:'STATUS',t:'Анимации... done'},
-  {r:'ts',n:'STATUS',t:'Адаптив... done'},
-  {r:'tv',n:'VLAD',t:'Готово за 47 минут. Держи ссылку'},
-  {r:'tc',n:'CLIENT',t:'Огонь, спасибо!'}
+  {r:'c-green',n:'CLIENT',t:'Хочу лендинг для стартапа'},
+  {r:'c-blue',n:'AI',t:'Анализирую нишу... Рекомендую: hero + social proof + CTA'},
+  {r:'c-purple',n:'VLAD',t:'Принял. Запускаю вайб-кодинг...'},
+  {r:'c-indigo',n:'STATUS',t:'Дизайн... done'},
+  {r:'c-indigo',n:'STATUS',t:'Код... done'},
+  {r:'c-indigo',n:'STATUS',t:'Анимации... done'},
+  {r:'c-indigo',n:'STATUS',t:'Адаптив... done'},
+  {r:'c-purple',n:'VLAD',t:'Готово за 47 минут. Держи ссылку'},
+  {r:'c-green',n:'CLIENT',t:'Огонь, спасибо!'}
 ];
 function run(){
   var t=document.getElementById('term');t.innerHTML='';var d=0;
@@ -340,14 +388,14 @@ function run(){
     div.innerHTML='<span class="'+l.r+'"><b>'+l.n+'</b></span> &gt; '+l.t;
     t.appendChild(div);
     if(i===L.length-1)setTimeout(function(){
-      var c=document.createElement('div');c.innerHTML='<span class="cur"></span>';t.appendChild(c);
+      var c=document.createElement('div');c.innerHTML='<span class="cursor-blink"></span>';t.appendChild(c);
       var r=document.createElement('div');r.style.marginTop='.6rem';
-      r.innerHTML='<a href="#" onclick="run();return false" style="color:var(--purple);font-size:.72rem;text-decoration:none;opacity:.5">Replay</a>';
+      r.innerHTML='<a href="#" onclick="run();return false" style="color:var(--accent);font-size:.7rem;text-decoration:none;opacity:.5">Replay</a>';
       t.appendChild(r);
     },400);
   },d)});
 }
-new IntersectionObserver(function(e){if(e[0].isIntersecting){run();this.unobserve(e[0].target)}},{threshold:.25}).observe(document.querySelector('.trm'));
+new IntersectionObserver(function(e){if(e[0].isIntersecting){run();this.unobserve(e[0].target)}},{threshold:.2}).observe(document.querySelector('.term'));
 </script>
 </body>
 </html>

@@ -3,71 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vlad Yasiko</title>
+<title>Лендинг за $50 и 50 минут — Vlad</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0a0a0f;--s:#12121a;--a:#6c5ce7;--a2:#a29bfe;--t:#e8e8ef;--m:#6b6b80}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden;line-height:1.6}
-.bg-glow{position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(108,92,231,.08) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(162,155,254,.06) 0%,transparent 50%);animation:g 20s ease-in-out infinite;z-index:0;pointer-events:none}
-@keyframes g{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,-30px)}66%{transform:translate(-20px,20px)}}
-nav{position:fixed;top:0;width:100%;padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;z-index:100;backdrop-filter:blur(20px);background:rgba(10,10,15,.7);border-bottom:1px solid rgba(108,92,231,.1)}
-.logo{font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{color:var(--m);text-decoration:none;font-size:.9rem;transition:color .3s}
-.nav-links a:hover{color:var(--t)}
-.hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem}
-.hero-content{max-width:800px}
-.hero-tag{display:inline-block;padding:.4rem 1.2rem;background:rgba(108,92,231,.15);border:1px solid rgba(108,92,231,.3);border-radius:100px;font-size:.85rem;color:var(--a2);margin-bottom:2rem}
-.hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:800;line-height:1.1;margin-bottom:1.5rem;letter-spacing:-2px}
-.hero h1 .gr{background:linear-gradient(135deg,var(--a),var(--a2),#fd79a8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{font-size:1.2rem;color:var(--m);max-width:550px;margin:0 auto 2.5rem}
-.hb{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-.btn{padding:.9rem 2rem;border-radius:12px;font-size:1rem;font-weight:600;text-decoration:none;transition:all .3s;cursor:pointer;border:none}
-.bp{background:linear-gradient(135deg,var(--a),#7c6cf0);color:#fff;box-shadow:0 4px 20px rgba(108,92,231,.4)}
-.bp:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,92,231,.5)}
-.bo{background:transparent;color:var(--t);border:1px solid rgba(255,255,255,.15)}
-.bo:hover{border-color:var(--a);background:rgba(108,92,231,.1)}
-section{position:relative;z-index:1;padding:6rem 3rem;max-width:1100px;margin:0 auto}
-.sl{font-size:.8rem;text-transform:uppercase;letter-spacing:3px;color:var(--a2);margin-bottom:1rem}
-.st{font-size:2.5rem;font-weight:700;margin-bottom:3rem;letter-spacing:-1px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
-.card{background:var(--s);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:2rem;transition:all .4s}
-.card:hover{transform:translateY(-4px);border-color:rgba(108,92,231,.3);box-shadow:0 20px 40px rgba(0,0,0,.3)}
-.ci{width:48px;height:48px;background:linear-gradient(135deg,rgba(108,92,231,.2),rgba(162,155,254,.2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem}
-.card h3{font-size:1.2rem;margin-bottom:.8rem}
-.card p{color:var(--m);font-size:.95rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;padding:3rem;background:var(--s);border-radius:20px;border:1px solid rgba(255,255,255,.06);margin-top:4rem}
-.stat{text-align:center}
-.sn{font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sla{color:var(--m);font-size:.9rem;margin-top:.3rem}
-.tm{background:var(--s);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:2rem}
-.tt{font-style:italic;color:var(--m);margin-bottom:1.5rem;font-size:1.05rem;line-height:1.7}
-.ta{display:flex;align-items:center;gap:1rem}
-.tv{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
-.tn{font-weight:600;font-size:.95rem}
-.tr{color:var(--m);font-size:.8rem}
-.cta{text-align:center;padding:6rem 2rem;position:relative;z-index:1}
-.cta h2{font-size:2.5rem;font-weight:700;margin-bottom:1rem;letter-spacing:-1px}
-.cta p{color:var(--m);font-size:1.1rem;margin-bottom:2rem}
-footer{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.06);padding:2rem 3rem;text-align:center;color:var(--m);font-size:.85rem}
-footer a{color:var(--a2);text-decoration:none}
-.fi{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.16,1,.3,1)}
-.fi.v{opacity:1;transform:translateY(0)}
-@media(max-width:768px){nav{padding:1rem 1.5rem}.nav-links{display:none}section{padding:4rem 1.5rem}.st{font-size:2rem}}
+:root{--bg:#050505;--card:#0d0d0d;--border:rgba(255,255,255,.08);--purple:#a855f7;--purple-dim:rgba(168,85,247,.15);--text:#f5f5f5;--muted:#888;--muted2:#555}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;overflow:hidden}
+.hero-video{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);min-width:100%;min-height:100%;width:auto;height:auto;object-fit:cover;opacity:.35;pointer-events:none;z-index:0}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,5,5,.3) 0%,rgba(5,5,5,.1) 40%,rgba(5,5,5,.7) 80%,var(--bg) 100%);z-index:1}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.2rem;background:var(--purple-dim);border:1px solid rgba(168,85,247,.3);border-radius:100px;font-size:.85rem;color:var(--purple);margin-bottom:2rem}
+.badge-dot{width:8px;height:8px;background:var(--purple);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(2.8rem,7vw,4.8rem);font-weight:800;line-height:1.05;margin-bottom:1.5rem;letter-spacing:-2px}
+.hero h1 .highlight{color:var(--purple)}
+.hero-sub{font-size:1.15rem;color:var(--muted);max-width:480px;margin:0 auto 2.5rem}
+.cta-btn{display:inline-flex;align-items:center;gap:.8rem;padding:1rem 2rem;background:#fff;color:#000;border-radius:100px;font-size:1rem;font-weight:600;text-decoration:none;transition:all .3s;box-shadow:0 0 30px rgba(168,85,247,.2)}
+.cta-btn:hover{transform:scale(1.05);box-shadow:0 0 40px rgba(168,85,247,.4)}
+.cta-btn .arrow{display:flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--purple);border-radius:50%;color:#fff;font-size:1.1rem}
+.hero-hint{margin-top:1rem;font-size:.8rem;color:var(--muted2)}
+.marquee-section{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.2rem 0;overflow:hidden;white-space:nowrap}
+.marquee-wrap{display:flex;align-items:center}
+.marquee-label{flex-shrink:0;padding:0 2rem;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;border-right:1px solid var(--border)}
+.marquee-label::before{content:'';width:8px;height:8px;background:var(--purple);border-radius:50%}
+.marquee-track{display:flex;animation:marquee 25s linear infinite}
+.marquee-track .item{display:flex;align-items:center;gap:.5rem;padding:0 2rem;font-size:.9rem;color:var(--muted);flex-shrink:0}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+section{padding:6rem 2rem;max-width:1100px;margin:0 auto}
+.section-label{font-size:.75rem;text-transform:uppercase;letter-spacing:4px;color:var(--purple);text-align:center;margin-bottom:.8rem}
+.section-title{font-size:clamp(2rem,5vw,3rem);font-weight:800;text-align:center;margin-bottom:3.5rem;letter-spacing:-1px}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.process-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;transition:all .4s}
+.process-card:hover{border-color:rgba(168,85,247,.3);box-shadow:0 0 40px rgba(168,85,247,.08)}
+.process-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.process-num{display:flex;align-items:center;gap:.6rem}
+.process-num span{display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--purple-dim);border:1px solid rgba(168,85,247,.3);border-radius:10px;font-size:.85rem;font-weight:700;color:var(--purple)}
+.process-num::after{content:'';width:24px;height:2px;background:var(--muted2)}
+.process-icon{font-size:1.4rem;opacity:.5}
+.process-card h3{font-size:1.15rem;font-weight:700;margin-bottom:.6rem}
+.process-card p{color:var(--muted);font-size:.9rem;line-height:1.6}
+.process-progress{display:flex;align-items:center;gap:.3rem;justify-content:center;margin-top:2.5rem}
+.process-progress .dot{width:8px;height:8px;border-radius:50%;background:var(--purple)}
+.process-progress .line{flex:1;max-width:120px;height:2px;background:linear-gradient(90deg,var(--purple),var(--purple))}
+.portfolio-section{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:6rem 2rem}
+.portfolio-section .section-label,.portfolio-section .section-title{text-align:center}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.portfolio-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .4s}
+.portfolio-card:hover{border-color:rgba(168,85,247,.3);transform:translateY(-4px)}
+.portfolio-img{width:100%;height:200px;background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;align-items:center;justify-content:center;color:var(--muted2);font-size:3rem;overflow:hidden}
+.portfolio-body{padding:1.5rem}
+.portfolio-body h3{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;justify-content:space-between}
+.portfolio-body h3 .link-icon{font-size:.9rem;opacity:.4}
+.portfolio-body p{color:var(--muted);font-size:.85rem;margin-bottom:1rem;line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{padding:.3rem .8rem;border:1px solid var(--border);border-radius:100px;font-size:.75rem;color:var(--muted)}
+.terminal-wrap{max-width:700px;margin:0 auto}
+.terminal{background:#0a0a0a;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.terminal-bar{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem;border-bottom:1px solid var(--border)}
+.terminal-dots{display:flex;gap:.4rem}
+.terminal-dots span{width:12px;height:12px;border-radius:50%}
+.terminal-dots span:nth-child(1){background:#ff5f57}
+.terminal-dots span:nth-child(2){background:#ffbd2e}
+.terminal-dots span:nth-child(3){background:#28c840}
+.terminal-title{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted2)}
+.terminal-online{width:8px;height:8px;background:var(--purple);border-radius:50%;animation:pulse 2s infinite}
+.terminal-body{padding:1.5rem;font-family:'SF Mono','Fira Code',monospace;font-size:.9rem;line-height:2.2}
+.terminal-body .line{opacity:0;animation:typeLine .5s forwards}
+.terminal-body .client{color:#4ade80}
+.terminal-body .ai{color:#60a5fa}
+.terminal-body .sanya{color:var(--purple)}
+.terminal-body .status{color:var(--purple)}
+.terminal-body .cursor{display:inline-block;width:8px;height:16px;background:var(--purple);animation:blink 1s infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes typeLine{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.stats-row{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:4rem}
+.stat-box{text-align:center;padding:1.5rem 2.5rem;border:1px solid var(--border);border-radius:14px;min-width:160px}
+.stat-label{font-size:.65rem;text-transform:uppercase;letter-spacing:3px;color:var(--muted);margin-bottom:.5rem}
+.stat-label.purple{color:var(--purple)}
+.stat-value{font-size:2.2rem;font-weight:800}
+.cta-section{padding:3rem 2rem 6rem}
+.cta-box{max-width:700px;margin:0 auto;text-align:center;padding:4rem 2rem;border:1px solid var(--border);border-radius:20px;background:var(--card)}
+.cta-box h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:1rem;letter-spacing:-1px}
+.cta-box h2 .highlight{color:var(--purple)}
+.cta-box p{color:var(--muted);margin-bottom:2rem;font-size:1rem}
+footer{text-align:center;padding:2rem;font-size:.75rem;text-transform:uppercase;letter-spacing:3px;color:var(--muted2);border-top:1px solid var(--border)}
+.fi{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.16,1,.3,1)}.fi.v{opacity:1;transform:translateY(0)}
+@media(max-width:768px){section{padding:4rem 1.5rem}.marquee-label{padding:0 1rem;font-size:.7rem}.stats-row{flex-direction:column;align-items:center}.stat-box{width:100%;max-width:300px}}
 </style>
 </head>
 <body>
-<div class="bg-glow"></div>
-<nav><div class="logo">VY</div><ul class="nav-links"><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-<section class="hero"><div class="hero-content"><div class="hero-tag">Available for projects</div><h1>Build. Ship.<br><span class="gr">Repeat.</span></h1><p>Fullstack developer crafting fast, beautiful, and functional web experiences from concept to deployment.</p><div class="hb"><a href="#work" class="btn bp">View Projects</a><a href="#contact" class="btn bo">Get in Touch</a></div></div></section>
-<section id="work"><div class="sl fi">What I Do</div><h2 class="st fi">Services &amp; Skills</h2><div class="cards"><div class="card fi"><div class="ci">&#9783;</div><h3>Frontend Development</h3><p>React, Vue, TypeScript — pixel-perfect interfaces that feel snappy and look sharp on any device.</p></div><div class="card fi"><div class="ci">&#9881;</div><h3>Backend &amp; APIs</h3><p>Node.js, Python, PostgreSQL — scalable server-side solutions and clean REST/GraphQL APIs.</p></div><div class="card fi"><div class="ci">&#9729;</div><h3>DevOps &amp; Deploy</h3><p>Docker, CI/CD, cloud infrastructure — your code running reliably in production, always.</p></div></div><div class="stats fi"><div class="stat"><div class="sn">50+</div><div class="sla">Projects Shipped</div></div><div class="stat"><div class="sn">3+</div><div class="sla">Years Experience</div></div><div class="stat"><div class="sn">99%</div><div class="sla">Clients Happy</div></div><div class="stat"><div class="sn">24h</div><div class="sla">Response Time</div></div></div></section>
-<section id="about"><div class="sl fi">Kind Words</div><h2 class="st fi">What People Say</h2><div class="cards"><div class="tm fi"><p class="tt">"Delivered the project ahead of schedule with exceptional attention to detail."</p><div class="ta"><div class="tv">AK</div><div><div class="tn">Alex Kim</div><div class="tr">CTO, StartupFlow</div></div></div></div><div class="tm fi"><p class="tt">"A rare developer who understands both design and engineering."</p><div class="ta"><div class="tv">MR</div><div><div class="tn">Maria Ruiz</div><div class="tr">Founder, NovaBrand</div></div></div></div><div class="tm fi"><p class="tt">"Rebuilt our legacy system into a modern stack seamlessly."</p><div class="ta"><div class="tv">DL</div><div><div class="tn">David Lee</div><div class="tr">PM, DataCore</div></div></div></div></div></section>
-<section class="cta" id="contact"><h2 class="fi">Let's Build Something<br><span style="background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Together</span></h2><p class="fi">Got a project in mind? Let's talk about it.</p><a href="mailto:hello@example.com" class="btn bp fi">Start a Conversation</a></section>
-<footer><p>&copy; 2025 Vlad Yasiko. Built with purpose.</p></footer>
+<section class="hero">
+<video class="hero-video" autoplay muted loop playsinline id="heroVideo"></video>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<div class="badge fi"><span class="badge-dot"></span> Первые 3 клиента — за $30 вместо $50</div>
+<h1 class="fi">Лендинг за <span class="highlight">$50</span><br>и <span class="highlight">50 минут</span></h1>
+<p class="hero-sub fi">Уникальный дизайн, анимации и адаптив. Не понравится — верну деньги.</p>
+<a href="https://t.me/yasikvlad" class="cta-btn fi">Написать в Telegram <span class="arrow">→</span></a>
+<div class="hero-hint fi">Напиши «хочу за $30» — и получишь скидку</div>
+</div>
+</section>
+<div class="marquee-section">
+<div class="marquee-wrap">
+<div class="marquee-label">Мой стек технологий</div>
+<div class="marquee-track" id="marquee">
+<span class="item">⚡ Vite</span><span class="item">🎨 Figma</span><span class="item">▲ Vercel</span><span class="item">◐ Next.js</span><span class="item">🎬 Framer Motion</span><span class="item">⚛ React</span><span class="item">🌊 Tailwind</span><span class="item">📦 TypeScript</span>
+<span class="item">⚡ Vite</span><span class="item">🎨 Figma</span><span class="item">▲ Vercel</span><span class="item">◐ Next.js</span><span class="item">🎬 Framer Motion</span><span class="item">⚛ React</span><span class="item">🌊 Tailwind</span><span class="item">📦 TypeScript</span>
+</div>
+</div>
+</div>
+<section>
+<div class="section-label fi">PROCESS</div>
+<h2 class="section-title fi">Как это работает</h2>
+<div class="process-grid">
+<div class="process-card fi"><div class="process-top"><div class="process-num"><span>01</span></div><div class="process-icon">✈</div></div><h3>Пишешь мне</h3><p>Скидываешь идею в Telegram — обсуждаем, что хочешь получить. 5 минут.</p></div>
+<div class="process-card fi"><div class="process-top"><div class="process-num"><span>02</span></div><div class="process-icon">&lt;/&gt;</div></div><h3>Я кодю</h3><p>Вайб-кодинг — дизайн и код одновременно. Видишь прогресс в реальном времени.</p></div>
+<div class="process-card fi"><div class="process-top"><div class="process-num"><span>03</span></div><div class="process-icon">⚡</div></div><h3>Готово</h3><p>Через 50 минут получаешь готовый лендинг. Не понравился — верну деньги.</p></div>
+</div>
+<div class="process-progress fi"><span class="dot"></span><span class="line"></span><span class="dot"></span><span class="line"></span><span class="dot"></span></div>
+</section>
+<div class="portfolio-section">
+<div class="section-label fi">PORTFOLIO</div>
+<h2 class="section-title fi">Примеры работ</h2>
+<div class="portfolio-grid">
+<div class="portfolio-card fi"><div class="portfolio-img" style="background:linear-gradient(135deg,#1a0030,#0f0025,#1a1a2e)"><div style="font-size:4rem;opacity:.3">🎮</div></div><div class="portfolio-body"><h3>Vibe Coding Course <span class="link-icon">↗</span></h3><p>Лендинг курса по вайб-кодингу в стиле Iron Man. Тёмная тема, неоновые акценты.</p><div class="tags"><span class="tag">React</span><span class="tag">Animations</span><span class="tag">Dark UI</span></div></div></div>
+<div class="portfolio-card fi"><div class="portfolio-img" style="background:linear-gradient(135deg,#0a0a1a,#111,#0d1117)"><div style="font-size:4rem;opacity:.3">✈</div></div><div class="portfolio-body"><h3>Cessna 172 <span class="link-icon">↗</span></h3><p>Премиальный лендинг для частной авиации. Минималистичный дизайн, галерея.</p><div class="tags"><span class="tag">Next.js</span><span class="tag">Tailwind</span><span class="tag">Premium</span></div></div></div>
+<div class="portfolio-card fi"><div class="portfolio-img" style="background:linear-gradient(135deg,#150020,#0a0015,#1a0a2e)"><div style="font-size:4rem;opacity:.3">🚀</div></div><div class="portfolio-body"><h3>Этот лендинг <span class="link-icon">↗</span></h3><p>Да, ты прямо сейчас на нём. HLS видео, glassmorphism, интерактивный терминал.</p><div class="tags"><span class="tag">React</span><span class="tag">Framer Motion</span><span class="tag">Vite</span></div></div></div>
+</div>
+</div>
+<section>
+<div class="section-label fi">AI-POWERED</div>
+<h2 class="section-title fi">Как это выглядит</h2>
+<div class="terminal-wrap fi"><div class="terminal"><div class="terminal-bar"><div class="terminal-dots"><span></span><span></span><span></span></div><div class="terminal-title">Terminal</div><div class="terminal-online"></div></div><div class="terminal-body" id="terminal"></div></div></div>
+</section>
+<section>
+<div class="stats-row fi">
+<div class="stat-box"><div class="stat-label">ЦЕНА</div><div class="stat-value">$50</div></div>
+<div class="stat-box"><div class="stat-label">ВРЕМЯ</div><div class="stat-value">50 min</div></div>
+<div class="stat-box"><div class="stat-label purple">ГАРАНТИЯ</div><div class="stat-value">100%</div></div>
+</div>
+</section>
+<div class="cta-section"><div class="cta-box fi"><h2>Готов <span class="highlight">запустить</span>?</h2><p>Напиши — и через 50 минут у тебя будет лендинг, который работает.</p><a href="https://t.me/yasikvlad" class="cta-btn">Написать в Telegram <span class="arrow">→</span></a></div></div>
+<footer>© 2025 VLAD — VIBE CODER</footer>
 <script>
-const o=new IntersectionObserver(e=>{e.forEach((en,i)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('v'),i*100);o.unobserve(en.target)}})},{threshold:.1});
-document.querySelectorAll('.fi').forEach(el=>o.observe(el));
-document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'})})});
+(function(){var v=document.getElementById('heroVideo');var src='https://customer-cbeadsgr09pnsezs.cloudflarestream.com/f45b112be6463abb54b8bcd5ef92680c/manifest/video.m3u8';if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;v.play().catch(function(){})}else{var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@latest';s.onload=function(){if(Hls.isSupported()){var h=new Hls();h.loadSource(src);h.attachMedia(v);h.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){})})}};document.head.appendChild(s)}})();
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('v')},i*80);obs.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.fi').forEach(function(el){obs.observe(el)});
+var lines=[{role:'client',text:'Хочу лендинг для стартапа'},{role:'ai',text:'Анализирую нишу... Рекомендую: hero + social proof + CTA'},{role:'sanya',text:'Принял. Запускаю вайб-кодинг...'},{role:'status',text:'Дизайн... done'},{role:'status',text:'Код... done'},{role:'status',text:'Анимации... done'},{role:'status',text:'Адаптив... done'},{role:'sanya',text:'Готово за 47 минут. Держи ссылку 🔥'},{role:'client',text:'Огонь, спасибо!'}];
+function runTerminal(){var t=document.getElementById('terminal');t.innerHTML='';var d=0;lines.forEach(function(l,i){d+=600;setTimeout(function(){var div=document.createElement('div');div.className='line';div.style.animationDelay='.1s';var label=l.role==='client'?'CLIENT':l.role==='ai'?'AI':l.role==='sanya'?'VLAD':'STATUS';div.innerHTML='<span class="'+l.role+'"><b>'+label+'</b></span> > '+l.text;t.appendChild(div);if(i===lines.length-1){setTimeout(function(){var re=document.createElement('div');re.style.marginTop='1rem';re.innerHTML='<a href="#" onclick="runTerminal();return false" style="color:var(--purple);font-size:.85rem;text-decoration:none">► Replay</a>';var cur=document.createElement('div');cur.innerHTML='<span class="cursor"></span>';t.appendChild(cur);t.appendChild(re)},600)}},d)})}
+var tObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){runTerminal();tObs.unobserve(e.target)}})},{threshold:.3});tObs.observe(document.querySelector('.terminal'));
 </script>
 </body>
 </html>

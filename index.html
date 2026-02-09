@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vlad Yasiko</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--s:#12121a;--a:#6c5ce7;--a2:#a29bfe;--t:#e8e8ef;--m:#6b6b80}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden;line-height:1.6}
+.bg-glow{position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(108,92,231,.08) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(162,155,254,.06) 0%,transparent 50%);animation:g 20s ease-in-out infinite;z-index:0;pointer-events:none}
+@keyframes g{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,-30px)}66%{transform:translate(-20px,20px)}}
+nav{position:fixed;top:0;width:100%;padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;z-index:100;backdrop-filter:blur(20px);background:rgba(10,10,15,.7);border-bottom:1px solid rgba(108,92,231,.1)}
+.logo{font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--m);text-decoration:none;font-size:.9rem;transition:color .3s}
+.nav-links a:hover{color:var(--t)}
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem}
+.hero-content{max-width:800px}
+.hero-tag{display:inline-block;padding:.4rem 1.2rem;background:rgba(108,92,231,.15);border:1px solid rgba(108,92,231,.3);border-radius:100px;font-size:.85rem;color:var(--a2);margin-bottom:2rem}
+.hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:800;line-height:1.1;margin-bottom:1.5rem;letter-spacing:-2px}
+.hero h1 .gr{background:linear-gradient(135deg,var(--a),var(--a2),#fd79a8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.2rem;color:var(--m);max-width:550px;margin:0 auto 2.5rem}
+.hb{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:.9rem 2rem;border-radius:12px;font-size:1rem;font-weight:600;text-decoration:none;transition:all .3s;cursor:pointer;border:none}
+.bp{background:linear-gradient(135deg,var(--a),#7c6cf0);color:#fff;box-shadow:0 4px 20px rgba(108,92,231,.4)}
+.bp:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,92,231,.5)}
+.bo{background:transparent;color:var(--t);border:1px solid rgba(255,255,255,.15)}
+.bo:hover{border-color:var(--a);background:rgba(108,92,231,.1)}
+section{position:relative;z-index:1;padding:6rem 3rem;max-width:1100px;margin:0 auto}
+.sl{font-size:.8rem;text-transform:uppercase;letter-spacing:3px;color:var(--a2);margin-bottom:1rem}
+.st{font-size:2.5rem;font-weight:700;margin-bottom:3rem;letter-spacing:-1px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.card{background:var(--s);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:2rem;transition:all .4s}
+.card:hover{transform:translateY(-4px);border-color:rgba(108,92,231,.3);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.ci{width:48px;height:48px;background:linear-gradient(135deg,rgba(108,92,231,.2),rgba(162,155,254,.2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem}
+.card h3{font-size:1.2rem;margin-bottom:.8rem}
+.card p{color:var(--m);font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;padding:3rem;background:var(--s);border-radius:20px;border:1px solid rgba(255,255,255,.06);margin-top:4rem}
+.stat{text-align:center}
+.sn{font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sla{color:var(--m);font-size:.9rem;margin-top:.3rem}
+.tm{background:var(--s);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:2rem}
+.tt{font-style:italic;color:var(--m);margin-bottom:1.5rem;font-size:1.05rem;line-height:1.7}
+.ta{display:flex;align-items:center;gap:1rem}
+.tv{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.tn{font-weight:600;font-size:.95rem}
+.tr{color:var(--m);font-size:.8rem}
+.cta{text-align:center;padding:6rem 2rem;position:relative;z-index:1}
+.cta h2{font-size:2.5rem;font-weight:700;margin-bottom:1rem;letter-spacing:-1px}
+.cta p{color:var(--m);font-size:1.1rem;margin-bottom:2rem}
+footer{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.06);padding:2rem 3rem;text-align:center;color:var(--m);font-size:.85rem}
+footer a{color:var(--a2);text-decoration:none}
+.fi{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.fi.v{opacity:1;transform:translateY(0)}
+@media(max-width:768px){nav{padding:1rem 1.5rem}.nav-links{display:none}section{padding:4rem 1.5rem}.st{font-size:2rem}}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<nav><div class="logo">VY</div><ul class="nav-links"><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<section class="hero"><div class="hero-content"><div class="hero-tag">Available for projects</div><h1>Build. Ship.<br><span class="gr">Repeat.</span></h1><p>Fullstack developer crafting fast, beautiful, and functional web experiences from concept to deployment.</p><div class="hb"><a href="#work" class="btn bp">View Projects</a><a href="#contact" class="btn bo">Get in Touch</a></div></div></section>
+<section id="work"><div class="sl fi">What I Do</div><h2 class="st fi">Services &amp; Skills</h2><div class="cards"><div class="card fi"><div class="ci">&#9783;</div><h3>Frontend Development</h3><p>React, Vue, TypeScript — pixel-perfect interfaces that feel snappy and look sharp on any device.</p></div><div class="card fi"><div class="ci">&#9881;</div><h3>Backend &amp; APIs</h3><p>Node.js, Python, PostgreSQL — scalable server-side solutions and clean REST/GraphQL APIs.</p></div><div class="card fi"><div class="ci">&#9729;</div><h3>DevOps &amp; Deploy</h3><p>Docker, CI/CD, cloud infrastructure — your code running reliably in production, always.</p></div></div><div class="stats fi"><div class="stat"><div class="sn">50+</div><div class="sla">Projects Shipped</div></div><div class="stat"><div class="sn">3+</div><div class="sla">Years Experience</div></div><div class="stat"><div class="sn">99%</div><div class="sla">Clients Happy</div></div><div class="stat"><div class="sn">24h</div><div class="sla">Response Time</div></div></div></section>
+<section id="about"><div class="sl fi">Kind Words</div><h2 class="st fi">What People Say</h2><div class="cards"><div class="tm fi"><p class="tt">"Delivered the project ahead of schedule with exceptional attention to detail."</p><div class="ta"><div class="tv">AK</div><div><div class="tn">Alex Kim</div><div class="tr">CTO, StartupFlow</div></div></div></div><div class="tm fi"><p class="tt">"A rare developer who understands both design and engineering."</p><div class="ta"><div class="tv">MR</div><div><div class="tn">Maria Ruiz</div><div class="tr">Founder, NovaBrand</div></div></div></div><div class="tm fi"><p class="tt">"Rebuilt our legacy system into a modern stack seamlessly."</p><div class="ta"><div class="tv">DL</div><div><div class="tn">David Lee</div><div class="tr">PM, DataCore</div></div></div></div></div></section>
+<section class="cta" id="contact"><h2 class="fi">Let's Build Something<br><span style="background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Together</span></h2><p class="fi">Got a project in mind? Let's talk about it.</p><a href="mailto:hello@example.com" class="btn bp fi">Start a Conversation</a></section>
+<footer><p>&copy; 2025 Vlad Yasiko. Built with purpose.</p></footer>
+<script>
+const o=new IntersectionObserver(e=>{e.forEach((en,i)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('v'),i*100);o.unobserve(en.target)}})},{threshold:.1});
+document.querySelectorAll('.fi').forEach(el=>o.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'})})});
+</script>
+</body>
+</html>
